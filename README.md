@@ -76,4 +76,24 @@ c) Login to your docker-hub and check the repository available
     kubectl apply -f secops-dashbord.yml
     ################################################################################################################################################################
 
+Test the app access: 
+
+Before accessing the app from browser , first check the database connection from kubernetes cluser to database, upon successfull of this command, enter the ip from browser.
+
+kubectl exec -it secops-tracker-565c958b66-thqxr -- python3 -c "
+import os, psycopg2
+conn = psycopg2.connect(
+    host=os.getenv('DB_HOST', '192.168.8.206'),
+    port=int(os.getenv('DB_PORT', '5432')),
+    dbname=os.getenv('DB_NAME', 'postgres'),
+    user=os.getenv('DB_USER', 'postgres'),
+    password=os.getenv('DB_PASSWORD', '')
+)
+print('Connected:', conn.info.dbname)
+conn.close()
+"
+
+http://192.168.8.202:30081/ (ip should be your nodes ips)and you should see the app data.
+
+##################################################################################################################################################################
 
