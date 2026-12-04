@@ -5,10 +5,11 @@ Deploys the secops-tracker application on Kubernetes and connects it to PostgreS
 
 ## Setup
 1. Create the db-credentials secret with DB_USER and DB_PASSWORD.
-2. Apply secops-dashboard.yml.
-3. Configure return routing and pg_hba.conf as documented in docs/calico-postgres-networking.md.
+2. Containarized the app
+3. Apply secops-dashboard.yml for the deplyment
+4. Configure return routing and pg_hba.conf as documented in docs/calico-postgres-networking.md.
 
-
+#######################################################################################################################################
 Create the db-credentials secret with db_user and db_password:
 
 a)Login to the postgresql
@@ -56,4 +57,23 @@ host    secops_db       k8s_sec_app     0.0.0.0/0               scram-sha-256
 Restart PostgreSQL and allow port 5432 through the firewall:
 sudo systemctl restart postgresql
 sudo ufw allow 5432/tcp
+######################################################################################################################################################################
+2. Containarized the app(Git and docker and docker hub available on the working pc)
+a) First create the project file and clone the dockerfile, app.py and requirements.txt
+b) Then run the following comand from the project directroy in the terminal
+docker bulid -t your-docker-hub-account/secops-tracks:v1
+docker push your-docker-hub-account/secops-tracker:v1
+c) Login to your docker-hub and check the repository available 
+
+
+########################################################################################################################################################################
+
+ 3.Apply secops-dashboard.yml for the deployment
+
+ a) Login to your kubernetes master node and create a manifest file: sudo vim secops-manifest.yml
+ b) Copy the secops-dashborad.yml content and adjust all details accroding to your setup
+ c) apply the manifest file for the deployment:
+    kubectl apply -f secops-dashbord.yml
+    ################################################################################################################################################################
+
 
