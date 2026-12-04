@@ -1,4 +1,5 @@
-﻿# SecOps Dashboard (Kubernetes + PostgreSQL)
+﻿# This is a custom SecOps Dashboard (Kubernetes + PostgreSQL)
+ This project is the showcase of a hardening , containerized SecOps dashboard deployed on a kubeadm cluster, demonastrating zero-trust secret management via tmpfs volume-mounted kubernetes secrets, ConfigMaps and external posgreSQL intergation.
 
 Deploys the secops-tracker application on Kubernetes and connects it to PostgreSQL 16 (secops_db) on 192.168.8.206.
 
